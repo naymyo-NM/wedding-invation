@@ -34,6 +34,20 @@ function isSubmissionResponse(value: unknown): value is SubmissionResponse {
   )
 }
 
+function restoreFormValues(form: HTMLFormElement, values: RSVPValues) {
+  const guestName = form.elements.namedItem('guestName')
+  const attendance = form.elements.namedItem('attendance')
+  const attendees = form.elements.namedItem('attendees')
+  const message = form.elements.namedItem('message')
+  const website = form.elements.namedItem('website')
+
+  if (guestName instanceof HTMLInputElement) guestName.value = values.guestName
+  if (attendance instanceof HTMLSelectElement) attendance.value = values.attendance
+  if (attendees instanceof HTMLSelectElement) attendees.value = values.attendees
+  if (message instanceof HTMLTextAreaElement) message.value = values.message
+  if (website instanceof HTMLInputElement) website.value = values.website
+}
+
 function submitToGoogleSheet(endpoint: string, values: RSVPValues): Promise<void> {
   return new Promise((resolve, reject) => {
     const requestId = `${Date.now()}-${Math.random().toString(36).slice(2)}`
@@ -121,19 +135,22 @@ export function RSVPForm() {
 
     setSubmissionState('submitting')
     setStatusMessage('')
+    const values: RSVPValues = {
+      guestName,
+      attendance: String(formData.get('attendance') ?? ''),
+      attendees: String(formData.get('attendees') ?? ''),
+      message: String(formData.get('message') ?? '').trim(),
+      website: String(formData.get('website') ?? ''),
+    }
 
     try {
-      await submitToGoogleSheet(endpoint, {
-        guestName,
-        attendance: String(formData.get('attendance') ?? ''),
-        attendees: String(formData.get('attendees') ?? ''),
-        message: String(formData.get('message') ?? '').trim(),
-        website: String(formData.get('website') ?? ''),
-      })
+      const submission = submitToGoogleSheet(endpoint, values)
       form.reset()
+      await submission
       setSubmittedName(guestName)
       setSubmissionState('success')
     } catch (error) {
+      restoreFormValues(form, values)
       setSubmissionState('error')
       setStatusMessage(error instanceof Error ? error.message : 'Your RSVP could not be saved. Please try again.')
     }

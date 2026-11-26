@@ -7,6 +7,10 @@ export const weddingConfig = {
   coupleName: `${groom}&${bride}`,
   groomMyanmar: "မောင်ဖြိုးသူ",
   brideMyanmar: "မအိမို့မို့ထွန်း",
+  groomCredential:
+    "B.E (Mechanical), Assistant Engineer, Department of Civil Aviation, MOT",
+  brideCredential:
+    "B.Sc (Mathematics), Assistant Lecturer, Department of Civil Aviation, MOT",
   date: "2026-12-04",
   dateLabel: "Friday, 04 December 2026",
   myanmarDate:

@@ -232,8 +232,10 @@ function App() {
                   <p className="printed-copy">{weddingConfig.invitationMessage}</p>
                   <div className="printed-couple">
                     <span lang="my">{weddingConfig.groomMyanmar}</span>
+                    <span className="printed-credential">{weddingConfig.groomCredential}</span>
                     <span className="printed-ampersand">&</span>
                     <span lang="my">{weddingConfig.brideMyanmar}</span>
+                    <span className="printed-credential">{weddingConfig.brideCredential}</span>
                   </div>
                   <p className="printed-names-latin">{weddingConfig.coupleName}</p>
                   <Divider className="small-divider" />
